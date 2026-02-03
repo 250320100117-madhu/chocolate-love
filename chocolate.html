@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Chocolate Day 🍫</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(to top, #3e1f0d, #7b3f00);
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Segoe UI', sans-serif;
+        color: #fff;
+        text-align: center;
+    }
+
+    .box {
+        z-index: 2;
+        animation: zoomIn 2s ease;
+    }
+
+    h1 {
+        font-size: 3em;
+        text-shadow: 0 0 20px chocolate;
+    }
+
+    p {
+        font-size: 1.4em;
+        margin-top: 10px;
+    }
+
+    button {
+        margin-top: 20px;
+        padding: 12px 30px;
+        font-size: 18px;
+        border: none;
+        border-radius: 30px;
+        background: chocolate;
+        color: white;
+        cursor: pointer;
+        box-shadow: 0 0 15px #ffb347;
+    }
+
+    button:hover {
+        background: #ff8c00;
+    }
+
+    .choco {
+        position: absolute;
+        font-size: 30px;
+        animation: fall 6s linear infinite;
+    }
+
+    @keyframes fall {
+        0% { top: -10%; opacity: 1; }
+        100% { top: 110%; opacity: 0; }
+    }
+
+    @keyframes zoomIn {
+        from { transform: scale(0); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+    <source src="chocolate.mp3" type="audio/mpeg">
+</audio>
+
+<div class="box">
+    <h1>🍫 Happy Chocolate Day 🍫</h1>
+    <p>
+        Just like chocolate 🍫<br>
+        You make my life sweet 💕<br><br>
+        A little chocolate for you,<br>
+        and a lot of love from me ❤️
+    </p>
+    <button onclick="playMusic()">For You 🍫❤️</button>
+</div>
+
+<script>
+function playMusic() {
+    document.getElementById("music").play();
+    alert("Sweet like chocolate 🍫 I love you ❤️");
+}
+
+// Chocolate falling animation
+setInterval(() => {
+    const choco = document.createElement("div");
+    choco.className = "choco";
+    choco.innerHTML = "🍫";
+    choco.style.left = Math.random() * 100 + "vw";
+    choco.style.animationDuration = (Math.random() * 3 + 4) + "s";
+    document.body.appendChild(choco);
+
+    setTimeout(() => {
+        choco.remove();
+    }, 6000);
+}, 400);
+</script>
+
+
+</body>
+</html>
